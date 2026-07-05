@@ -1,0 +1,65 @@
+{% extends 'app/base.html' %}
+{% block title %}Cart | Cake Atelier{% endblock %}
+
+{% block content %}
+<section class="fade-in-up">
+  <h1 class="section-title mb-4">Your Cart</h1>
+
+  <div class="table-responsive cart-table-wrap">
+    <table class="table table-dark align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                {% if item.product.image %}
+                  <img src="{{ item.product.image.url }}" class="cart-thumb" alt="{{ item.product.name }}">
+                {% endif %}
+                <div>
+                  <strong>{{ item.product.name }}</strong>
+                  <div class="text-secondary small">{{ item.product.category.name }}</div>
+                </div>
+              </div>
+            </td>
+            <td>Rs {{ item.product.price }}</td>
+            <td>
+              <form method="post" action="{% url 'update_cart' item.id %}" class="d-flex gap-2">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" class="form-control dark-input qty-input">
+                <button class="btn btn-sm btn-outline-light">Update</button>
+              </form>
+            </td>
+            <td>Rs {{ item.subtotal }}</td>
+            <td>
+              <a href="{% url 'remove_cart' item.id %}" class="btn btn-sm btn-outline-danger">Remove</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-center py-4">Your cart is empty.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-3">
+    <a href="{% url 'home' %}" class="btn btn-outline-light">Continue Shopping</a>
+    <div class="d-flex align-items-center gap-3">
+      <h4 class="mb-0">Total: Rs {{ total }}</h4>
+      {% if items %}
+        <a href="{% url 'checkout' %}" class="btn btn-gold">Proceed to Checkout</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

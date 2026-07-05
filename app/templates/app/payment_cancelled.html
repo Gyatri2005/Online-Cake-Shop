@@ -1,0 +1,16 @@
+{% extends 'app/base.html' %}
+{% block title %}Payment Cancelled | Cake Atelier{% endblock %}
+
+{% block content %}
+<section class="success-wrap fade-in-up text-center">
+  <div class="success-card mx-auto">
+    <h1 class="section-title text-warning">Payment Cancelled</h1>
+    <p class="text-light mt-2">You cancelled the payment process for your order.</p>
+    <div class="status-pill mt-3">Order #{{ order.id }}</div>
+    <div class="d-flex justify-content-center gap-2 mt-4">
+      <a href="{% url 'cart' %}" class="btn btn-gold">Return to Cart</a>
+      <a href="{% url 'my_orders' %}" class="btn btn-outline-light">View My Orders</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

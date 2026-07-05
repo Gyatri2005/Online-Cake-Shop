@@ -1,0 +1,31 @@
+{% extends 'app/base.html' %}
+{% block title %}Login | Cake Atelier{% endblock %}
+
+{% block content %}
+<section class="auth-wrap fade-in-up">
+  <div class="auth-card">
+    <h1 class="auth-title">Welcome Back</h1>
+    <p class="auth-sub">Login to place your order and track delivery updates.</p>
+
+    <form method="post" class="row g-3 mt-2">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="col-12">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <small class="text-danger">{{ field.errors|striptags }}</small>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <div class="col-12 text-end mb-2">
+        <a href="{% url 'password_reset' %}" class="link-gold small text-decoration-none">Forgot Password?</a>
+      </div>
+      <div class="col-12 d-grid">
+        <button class="btn btn-gold">Login</button>
+      </div>
+      <p class="mb-0 text-center text-light">New user? <a href="{% url 'register' %}" class="link-gold">Create account</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

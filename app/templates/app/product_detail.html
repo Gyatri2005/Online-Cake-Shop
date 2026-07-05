@@ -1,0 +1,44 @@
+{% extends 'app/base.html' %}
+{% block title %}{{ product.name }} | Cake Atelier{% endblock %}
+
+{% block content %}
+<section class="row g-4 align-items-start fade-in-up">
+  <div class="col-lg-6">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="detail-image w-100">
+    {% else %}
+      <img src="https://cdn.pixabay.com/photo/2017/06/17/11/42/cake-2412829_1280.jpg" alt="{{ product.name }}" class="detail-image w-100">
+    {% endif %}
+  </div>
+  <div class="col-lg-6">
+    <span class="badge rounded-pill soft-badge">{{ product.category.name }}</span>
+    <h1 class="detail-title mt-2">{{ product.name }}</h1>
+    <p class="detail-meta">Weight: {{ product.weight|default:'As per customization' }}</p>
+    <p class="detail-price">Rs {{ product.price }}</p>
+    <p class="detail-desc">{{ product.description|default:'Freshly baked and handcrafted for your special day.' }}</p>
+
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'add_to_cart' product.slug %}" class="row g-3 mt-3">
+        {% csrf_token %}
+        <div class="col-sm-4">
+          <label class="form-label">Quantity</label>
+          <input type="number" name="quantity" value="1" min="1" class="form-control dark-input">
+        </div>
+        <div class="col-sm-8 d-flex align-items-end gap-2">
+          <button class="btn btn-gold">Add to Cart</button>
+          <a class="btn btn-outline-light" href="{% url 'cart' %}">Go to Cart</a>
+        </div>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}" class="btn btn-gold mt-3">Login to Order</a>
+    {% endif %}
+
+    {% if user.is_superuser %}
+      <div class="mt-4 pt-3 border-top border-secondary d-flex gap-2">
+        <a href="{% url 'edit_product' product.slug %}" class="btn btn-outline-warning">Edit Cake</a>
+        <a href="{% url 'delete_product' product.slug %}" class="btn btn-outline-danger">Delete Cake</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+Date: 19/4/2026
+Time: 21:45
+Phone Number: +917892226512
+Message: Hi gayatri, welcome to Cake Shop. Your registration is successful.
+--------------------
+Date: 19/4/2026
+Time: 22:24
+Phone Number: +918296834362
+Message: Hi gurunath, welcome to Cake Shop. Your registration is successful.
+--------------------
+Date: 5/5/2026
+Time: 13:58
+Phone Number: +917892226512
+Message: Hi gayatri, your order #4 is placed. Total amount: Rs 599.00. Thank you for ordering with Cake Shop.
+--------------------
+Date: 6/5/2026
+Time: 15:12
+Phone Number: +919632031076
+Message: Hi Rachana, welcome to Cake Shop. Your registration is successful.
+--------------------
+Date: 15/6/2026
+Time: 10:25
+Phone Number: +917892226512
+Message: Hi gayatri, your order #8 is placed. Total amount: Rs 899.00. Thank you for ordering with Cake Shop.
+--------------------
+Date: 5/7/2026
+Time: 17:13
+Phone Number: +919880979447
+Message: Hi Sudha, welcome to Cake Shop. Your registration is successful.
+--------------------

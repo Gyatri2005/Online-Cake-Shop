@@ -1,0 +1,28 @@
+{% extends 'app/base.html' %}
+{% block title %}Register | Cake Atelier{% endblock %}
+
+{% block content %}
+<section class="auth-wrap fade-in-up">
+  <div class="auth-card">
+    <h1 class="auth-title">Create Your Account</h1>
+    <p class="auth-sub">Get updates for registration and orders on WhatsApp.</p>
+
+    <form method="post" class="row g-3 mt-2">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="col-12">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <small class="text-danger">{{ field.errors|striptags }}</small>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <div class="col-12 d-grid">
+        <button class="btn btn-gold">Register</button>
+      </div>
+      <p class="mb-0 text-center text-light">Already registered? <a href="{% url 'login' %}" class="link-gold">Login</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

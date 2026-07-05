@@ -1,0 +1,20 @@
+{% extends 'app/base.html' %}
+{% block title %}Delete {{ product.name }} | Cake Atelier{% endblock %}
+
+{% block content %}
+<section class="fade-in-up text-center max-w-md mx-auto" style="max-width: 500px;">
+  <div class="checkout-card p-4">
+    <h2 class="section-title text-danger mb-3">Confirm Deletion</h2>
+    <p class="text-light">Are you sure you want to delete the cake <strong>"{{ product.name }}"</strong>?</p>
+    <p class="text-muted small mb-4">This action cannot be undone.</p>
+    
+    <form method="post">
+      {% csrf_token %}
+      <div class="d-flex justify-content-center gap-2">
+        <button type="submit" class="btn btn-danger">Yes, Delete Cake</button>
+        <a href="{% url 'home' %}" class="btn btn-outline-light">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

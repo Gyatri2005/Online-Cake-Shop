@@ -1,0 +1,58 @@
+{% extends 'app/base.html' %}
+{% block title %}Checkout | Cake Atelier{% endblock %}
+
+{% block content %}
+<section class="fade-in-up">
+  <h1 class="section-title mb-4">Checkout</h1>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="checkout-card p-4">
+        <h3 class="h5 mb-3">Delivery Details</h3>
+        <form method="post" class="row g-3">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="col-12">
+              <label class="form-label">{{ field.label }}</label>
+              {% if field.name == 'payment_method' %}
+                <div class="mt-2">
+                  {% for radio in field %}
+                    <div class="form-check form-check-inline">
+                      {{ radio.tag }}
+                      <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% else %}
+                {{ field }}
+              {% endif %}
+              {% if field.errors %}
+                <small class="text-danger">{{ field.errors|striptags }}</small>
+              {% endif %}
+            </div>
+          {% endfor %}
+          <div class="col-12 d-grid">
+            <button class="btn btn-gold" id="placeOrderBtn">Place Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="checkout-card p-4">
+        <h3 class="h5 mb-3">Order Summary</h3>
+        <ul class="list-group list-group-flush dark-list">
+          {% for item in items %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>{{ item.product.name }} x {{ item.quantity }}</span>
+              <strong>Rs {{ item.subtotal }}</strong>
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary">
+          <span class="h6 mb-0">Total</span>
+          <span class="h5 mb-0 text-gold">Rs {{ total }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
